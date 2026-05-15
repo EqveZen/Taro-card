@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Таро Оракул</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем Telegram Web App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    
+    <!-- Анимированный фон: звезды -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <!-- Главный контейнер -->
+    <div class="app-container" id="app">
+        
+        <!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ -->
+        <div class="screen active" id="menu-screen">
+            <div class="logo-container">
+                <div class="crystal">🔮</div>
+                <h1 class="app-title">Таро Оракул</h1>
+                <p class="app-subtitle">Выберите расклад</p>
+            </div>
+            
+            <div class="menu-grid">
+                <button class="menu-card" onclick="openLayout('day')">
+                    <span class="menu-icon">🌅</span>
+                    <span class="menu-label">На день</span>
+                    <span class="menu-desc">Карта дня</span>
+                </button>
+                
+                <button class="menu-card" onclick="openLayout('week')">
+                    <span class="menu-icon">📆</span>
+                    <span class="menu-label">На неделю</span>
+                    <span class="menu-desc">Прогноз на 7 дней</span>
+                </button>
+                
+                <button class="menu-card" onclick="openLayout('finance')">
+                    <span class="menu-icon">💰</span>
+                    <span class="menu-label">Финансы</span>
+                    <span class="menu-desc">Деньги и карьера</span>
+                </button>
+                
+                <button class="menu-card" onclick="openLayout('health')">
+                    <span class="menu-icon">❤️</span>
+                    <span class="menu-label">Здоровье</span>
+                    <span class="menu-desc">Энергия и тело</span>
+                </button>
+                
+                <button class="menu-card" onclick="openLayout('love')">
+                    <span class="menu-icon">💖</span>
+                    <span class="menu-label">Отношения</span>
+                    <span class="menu-desc">Любовь и чувства</span>
+                </button>
+                
+                <button class="menu-card youtube-btn" onclick="openYouTube()">
+                    <span class="menu-icon">🎥</span>
+                    <span class="menu-label">YouTube</span>
+                    <span class="menu-desc">Мой канал</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2: ВЫБОР КАРТЫ (РУБАШКИ) -->
+        <div class="screen" id="selection-screen">
+            <button class="back-btn" onclick="goToMenu()">← Назад</button>
+            <h2 class="selection-title" id="selection-title">Выберите карту</h2>
+            <p class="selection-hint">Прислушайтесь к интуиции</p>
+            
+            <div class="cards-row" id="cards-row">
+                <!-- Карты генерируются JS -->
+            </div>
+        </div>
+
+        <!-- ЭКРАН 3: РЕЗУЛЬТАТ -->
+        <div class="screen" id="result-screen">
+            <button class="back-btn" onclick="goToSelection()">← Назад</button>
+            
+            <div class="result-card-container">
+                <div class="result-card" id="result-card">
+                    <img id="result-img" src="" alt="Карта">
+                </div>
+            </div>
+            
+            <h2 class="result-name" id="result-name"></h2>
+            <p class="result-keyword" id="result-keyword"></p>
+            
+            <div class="result-interpretation" id="result-interpretation"></div>
+            
+            <div class="result-actions">
+                <button class="action-btn share-btn" onclick="shareResult()">
+                    📤 Поделиться
+                </button>
+                <button class="action-btn new-btn" onclick="openLayout(currentCategory)">
+                    🔄 Новый расклад
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="tarot-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

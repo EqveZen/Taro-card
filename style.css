@@ -1,0 +1,858 @@
+/* ==========================================
+   ТАРО ОРАКУЛ — TELEGRAM MINI APP
+   Полный файл стилей
+   ========================================== */
+
+/* ========== ПЕРЕМЕННЫЕ ========== */
+:root {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #12122a;
+    --bg-card: #1a1a3e;
+    --gold: #d4a853;
+    --gold-light: #f0d78c;
+    --gold-dark: #8b6914;
+    --text-primary: #f0e6d3;
+    --text-secondary: #b8a99a;
+    --text-muted: #7a7065;
+    --accent-purple: #6b3fa0;
+    --accent-pink: #c74b8b;
+    --border-gold: rgba(212, 168, 83, 0.3);
+    --shadow-gold: 0 0 30px rgba(212, 168, 83, 0.15);
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --font-heading: 'Georgia', 'Times New Roman', serif;
+    --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ========== СБРОС ========== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Запрещаем выделение текста (как в нативном приложении) */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   ЗВЁЗДНЫЙ ФОН
+   ========================================== */
+.stars, .stars2, .stars3 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars {
+    background: transparent;
+    animation: moveStars 200s linear infinite;
+}
+
+.stars2 {
+    background: transparent;
+    animation: moveStars 150s linear infinite;
+    opacity: 0.7;
+}
+
+.stars3 {
+    background: transparent;
+    animation: moveStars 100s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-duration, 2s) var(--twinkle-delay, 0s) infinite;
+}
+
+.star:nth-child(odd) {
+    width: 1px;
+    height: 1px;
+    --twinkle-duration: 3s;
+}
+
+.star:nth-child(3n) {
+    width: 3px;
+    height: 3px;
+    background: var(--gold-light);
+    --twinkle-duration: 1.5s;
+    box-shadow: 0 0 6px var(--gold-light);
+}
+
+.star:nth-child(5n+2) {
+    width: 1.5px;
+    height: 1.5px;
+    background: #c8b8ff;
+    --twinkle-duration: 2.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    25% { opacity: 0.8; transform: scale(1.8); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+    75% { opacity: 1; transform: scale(1.5); }
+}
+
+/* ==========================================
+   ОСНОВНОЙ КОНТЕЙНЕР
+   ========================================== */
+.app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   ЭКРАНЫ
+   ========================================== */
+.screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    animation: fadeSlideIn 0.4s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   ЭКРАН 1: ГЛАВНОЕ МЕНЮ
+   ========================================== */
+
+/* --- Логотип --- */
+.logo-container {
+    text-align: center;
+    padding: 30px 0 20px;
+}
+
+.crystal {
+    font-size: 56px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(180, 140, 255, 0.5));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.app-title {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 400;
+    background: linear-gradient(180deg, #f0d78c 0%, #c49a3c 50%, #8b6914 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 12px 0 8px;
+    letter-spacing: 3px;
+}
+
+.app-subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* --- Сетка меню --- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    flex: 1;
+    align-content: start;
+}
+
+.menu-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(212, 168, 83, 0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+}
+
+.menu-card:hover::before,
+.menu-card:active::before {
+    opacity: 1;
+}
+
+.menu-card:active {
+    transform: scale(0.95);
+    border-color: var(--border-gold);
+    box-shadow: var(--shadow-gold);
+}
+
+.menu-icon {
+    font-size: 36px;
+    transition: transform var(--transition-bounce);
+}
+
+.menu-card:active .menu-icon {
+    transform: scale(1.2);
+}
+
+.menu-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.menu-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* --- Кнопка YouTube --- */
+.youtube-btn {
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.15), rgba(200, 0, 0, 0.1));
+    border-color: rgba(255, 0, 0, 0.3);
+}
+
+.youtube-btn:hover {
+    border-color: rgba(255, 50, 50, 0.5);
+}
+
+/* --- Кнопка блокировки --- */
+.menu-card.locked {
+    opacity: 0.55;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    position: relative;
+}
+
+.menu-card.locked::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 255, 255, 0.02) 4px,
+        rgba(255, 255, 255, 0.02) 8px
+    );
+    border-radius: var(--radius-md);
+    pointer-events: none;
+}
+
+.menu-card.locked .menu-icon {
+    filter: grayscale(0.5);
+}
+
+.menu-card .timer {
+    font-family: 'Courier New', 'SF Mono', monospace;
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+    animation: timerPulse 2s infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* ==========================================
+   ЭКРАН 2: ВЫБОР КАРТЫ
+   ========================================== */
+
+/* --- Кнопка назад --- */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    padding: 10px 0;
+    margin-bottom: 16px;
+    transition: color var(--transition-fast);
+    width: fit-content;
+    letter-spacing: 1px;
+}
+
+.back-btn:hover {
+    color: var(--gold-light);
+}
+
+.selection-title {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    text-align: center;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.selection-hint {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* --- Ряд карт --- */
+.cards-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    perspective: 1200px;
+    padding: 20px 0;
+}
+
+.card-item {
+    width: 100px;
+    height: 150px;
+    cursor: pointer;
+    transition: transform var(--transition-bounce);
+}
+
+.card-item:hover {
+    transform: translateY(-8px);
+}
+
+.card-item:active {
+    transform: scale(0.95);
+}
+
+/* --- Рубашка карты --- */
+.card-back {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #1a1040, #2d1b69, #1a1040);
+    border: 2px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), var(--shadow-gold);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.card-back::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(212, 168, 83, 0.4);
+    border-radius: 6px;
+}
+
+.card-back-pattern {
+    position: absolute;
+    inset: 12px;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(212, 168, 83, 0.15) 0%, transparent 60%),
+        repeating-conic-gradient(
+            from 0deg,
+            transparent 0deg,
+            transparent 30deg,
+            rgba(212, 168, 83, 0.08) 30deg,
+            rgba(212, 168, 83, 0.08) 35deg
+        );
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-back-star {
+    font-size: 28px;
+    color: var(--gold);
+    filter: drop-shadow(0 0 8px rgba(212, 168, 83, 0.6));
+    animation: cardStarPulse 2s ease-in-out infinite;
+}
+
+@keyframes cardStarPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.1) rotate(10deg); }
+}
+
+/* --- Анимация переворота --- */
+.card-item.flipped .card-back {
+    transform: rotateY(180deg);
+    background: var(--bg-card);
+    border-color: var(--gold);
+    box-shadow: 0 0 40px rgba(212, 168, 83, 0.3), 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.card-item.flipped .card-back img {
+    transform: rotateY(180deg);
+    opacity: 1;
+    animation: revealGlow 0.6s ease 0.3s both;
+}
+
+@keyframes revealGlow {
+    from { opacity: 0; filter: brightness(3) blur(4px); }
+    to { opacity: 1; filter: brightness(1) blur(0); }
+}
+
+.card-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* --- Подсветка выбранной карты --- */
+.card-item.flipped {
+    transform: scale(1.15);
+    z-index: 10;
+}
+
+/* ==========================================
+   ЭКРАН 3: РЕЗУЛЬТАТ
+   ========================================== */
+
+.result-card-container {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 20px;
+}
+
+.result-card {
+    width: 160px;
+    height: 240px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 3px solid var(--border-gold);
+    box-shadow: 
+        0 0 40px rgba(212, 168, 83, 0.2),
+        0 16px 40px rgba(0, 0, 0, 0.5);
+    animation: resultCardAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes resultCardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.result-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-name {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    text-align: center;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.result-keyword {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+    padding: 0 20px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.result-interpretation {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 24px;
+    line-height: 1.7;
+    font-size: 14px;
+    color: var(--text-secondary);
+    animation: fadeSlideIn 0.5s ease 0.2s both;
+}
+
+.result-interpretation p {
+    margin-bottom: 10px;
+}
+
+.result-interpretation p:last-child {
+    margin-bottom: 0;
+}
+
+.result-interpretation strong {
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+/* --- Кнопки действий --- */
+.result-actions {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 20px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all var(--transition-smooth);
+    text-align: center;
+}
+
+.share-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-light);
+}
+
+.share-btn:hover,
+.share-btn:active {
+    background: rgba(212, 168, 83, 0.15);
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.2);
+    transform: translateY(-2px);
+}
+
+.new-btn {
+    background: linear-gradient(135deg, #6b3fa0, #8b5cc0);
+    border: 1px solid rgba(139, 92, 192, 0.5);
+    color: white;
+}
+
+.new-btn:hover,
+.new-btn:active {
+    background: linear-gradient(135deg, #7b4fb0, #9b6cd0);
+    box-shadow: 0 0 20px rgba(107, 63, 160, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   УВЕДОМЛЕНИЕ (ТОСТ)
+   ========================================== */
+.lock-toast {
+    position: fixed;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, rgba(26, 26, 62, 0.95), rgba(13, 13, 43, 0.95));
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius-lg);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 1000;
+    transition: top var(--transition-bounce);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(212, 168, 83, 0.1);
+    max-width: 90vw;
+}
+
+.lock-toast.show {
+    top: 24px;
+}
+
+.toast-icon {
+    font-size: 32px;
+    animation: toastPulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+@keyframes toastPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+}
+
+.toast-text strong {
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.toast-text p {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   ПОЛОСА ПРОГРЕССА TELEGRAM
+   ========================================== */
+.tg-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: transparent;
+    z-index: 999;
+}
+
+.tg-progress-bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+    animation: progressShimmer 2s infinite;
+    width: 30%;
+}
+
+@keyframes progressShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+}
+
+/* ==========================================
+   СКРОЛЛБАР
+   ========================================== */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(212, 168, 83, 0.3);
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 168, 83, 0.5);
+}
+
+/* ==========================================
+   АДАПТИВНОСТЬ
+   ========================================== */
+
+/* Маленькие телефоны */
+@media (max-width: 360px) {
+    .menu-grid {
+        gap: 8px;
+    }
+    
+    .menu-card {
+        padding: 14px 10px;
+    }
+    
+    .menu-icon {
+        font-size: 28px;
+    }
+    
+    .menu-label {
+        font-size: 12px;
+    }
+    
+    .cards-row {
+        gap: 10px;
+    }
+    
+    .card-item {
+        width: 80px;
+        height: 120px;
+    }
+    
+    .result-card {
+        width: 130px;
+        height: 195px;
+    }
+    
+    .app-title {
+        font-size: 26px;
+    }
+}
+
+/* Планшеты и большие экраны */
+@media (min-width: 768px) {
+    .app-container {
+        padding: 40px 32px 60px;
+    }
+    
+    .menu-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .cards-row {
+        gap: 24px;
+    }
+    
+    .card-item {
+        width: 130px;
+        height: 195px;
+    }
+    
+    .result-card {
+        width: 200px;
+        height: 300px;
+    }
+    
+    .app-title {
+        font-size: 40px;
+    }
+}
+
+/* Тёмная тема Telegram (автоматически) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: #0a0a1a;
+        --bg-secondary: #12122a;
+    }
+}
+
+/* Светлая тема (если Telegram переключит) */
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg-primary: #f5f0e8;
+        --bg-secondary: #ede4d3;
+        --bg-card: #fff8f0;
+        --text-primary: #3d2e1e;
+        --text-secondary: #6b5d4e;
+        --text-muted: #9b8d7e;
+    }
+    
+    .lock-toast {
+        background: rgba(255, 248, 240, 0.95);
+    }
+    
+    .result-interpretation {
+        background: var(--bg-secondary);
+    }
+}
+
+/* ==========================================
+   УТИЛИТЫ
+   ========================================== */
+.text-center { text-align: center; }
+.text-gold { color: var(--gold-light); }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+.hidden { display: none !important; }
+.no-scroll { overflow: hidden; }
+
+/* Анимация появления для элементов */
+.animate-in {
+    animation: fadeSlideIn 0.5s ease both;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ==========================================
+   КОНЕЦ ФАЙЛА
+   ========================================== */
